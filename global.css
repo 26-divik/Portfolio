@@ -1,0 +1,27 @@
+/* Hide default cursor when using custom cursor */
+.custom-cursor-hide,
+.custom-cursor-hide * {
+  cursor: none !important;
+}
+::selection {
+  background-color: var(--color-primary);
+  color: var(--color-secondary);
+}
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Palette+Mosaic&display=swap');
+
+@theme{
+  --font-primaryFont: "Palette Mosaic";
+  --color-secondary: rgb(247 254 231);
+  --color-dark: rgb(28 25 23);
+}
+
+
+/* Disable heavy animations on mobile */
+@media (max-width: 768px) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
