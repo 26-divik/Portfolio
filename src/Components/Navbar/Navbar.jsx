@@ -2,8 +2,8 @@ import React, { useState, useEffect } from "react";
 import { RxHamburgerMenu, RxCross1 } from "react-icons/rx";
 import { ChevronDown } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import "@theme-toggles/react/css/Within.css";
-import { Within } from "@theme-toggles/react";
+import "@theme-toggles/react/css/DarkInner.css";
+import { DarkInner } from "@theme-toggles/react";
 import Menu from "./Menu";
 import logoDark from "../../assets/logo_dark.svg";
 import logoLight from "../../assets/logo_light.svg";
@@ -12,6 +12,13 @@ const Navbar = ({ isDarkMode, toggleDarkMode }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
+
+  const scrollToSection = (sectionId) => {
+    const section = document.getElementById(sectionId);
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -45,6 +52,7 @@ const Navbar = ({ isDarkMode, toggleDarkMode }) => {
 
         {/* LEFT LOGO / NAME */}
         <motion.div 
+          onClick={() => window.location.reload()}
           className="flex items-center justify-center cursor-pointer group"
           whileHover={{ scale: 1.05 }}
           transition={{ type: "spring", stiffness: 300 }}
@@ -74,52 +82,93 @@ const Navbar = ({ isDarkMode, toggleDarkMode }) => {
               
               {/* Dropdown - shows on group hover */}
               <div
-                className={`absolute top-full left-0 mt-2 w-48 rounded-lg border backdrop-blur-2xl
+                className={`absolute top-full left-0 mt-2 w-48 rounded-lg border
                   opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 ${
-                  isDarkMode 
-                    ? "border-secondary/30 shadow-lg shadow-secondary/10" 
-                    :  "border-dark/30 shadow-lg shadow-dark/10"
-                } backdrop-blur-sm z-50`}
+                  isDarkMode
+                    ? "bg-white/[0.08] backdrop-blur-md border-white/[0.15] shadow-lg"
+                    : "bg-black/[0.05] backdrop-blur-md border-black/10 shadow-lg"
+                } z-50`}
               >
                 <ul className="py-2">
                   <li>
-                    <button className={`w-full text-left px-4 py-2 ${
-                      isDarkMode ? "text-secondary hover:bg-secondary/10" : "text-dark hover:bg-dark/10"
-                    } transition-colors duration-200`}>
-                      Education
+                    <button 
+                      onClick={() => scrollToSection('education')}
+                      className={`w-full text-left px-4 py-2 ${
+                        isDarkMode ? "text-[#f7fee7] hover:bg-white/10" : "text-[#1c1917] hover:bg-black/10"
+                      } transition-colors duration-200`}
+                    >
+                      Education & Experience
                     </button>
                   </li>
+                                    <li>
+                                      <button 
+                                        onClick={() => scrollToSection('languages')}
+                                        className={`w-full text-left px-4 py-2 ${
+                                          isDarkMode ? "text-[#f7fee7] hover:bg-white/10" : "text-[#1c1917] hover:bg-black/10"
+                                        } transition-colors duration-200`}
+                                      >
+                                        Languages
+                                      </button>
+                                    </li>
                   <li>
-                    <button className={`w-full text-left px-4 py-2 ${
-                      isDarkMode ? "text-secondary hover:bg-secondary/10" : "text-dark hover:bg-dark/10"
-                    } transition-colors duration-200`}>
-                      Experience
-                    </button>
-                  </li>
-                  <li>
-                    <button className={`w-full text-left px-4 py-2 ${
-                      isDarkMode ? "text-secondary hover:bg-secondary/10" : "text-dark hover:bg-dark/10"
-                    } transition-colors duration-200`}>
+                    <button 
+                      onClick={() => scrollToSection('skills')}
+                      className={`w-full text-left px-4 py-2 ${
+                        isDarkMode ? "text-[#f7fee7] hover:bg-white/10" : "text-[#1c1917] hover:bg-black/10"
+                      } transition-colors duration-200`}
+                    >
                       Skills
+                    </button>
+                  </li>
+                  <li>
+                    <button 
+                      onClick={() => scrollToSection('timeline')}
+                      className={`w-full text-left px-4 py-2 ${
+                        isDarkMode ? "text-[#f7fee7] hover:bg-white/10" : "text-[#1c1917] hover:bg-black/10"
+                      } transition-colors duration-200`}
+                    >
+                      Area of Responsibility
+                    </button>
+                  </li>
+                  <li>
+                    <button 
+                      onClick={() => scrollToSection('certificates')}
+                      className={`w-full text-left px-4 py-2 ${
+                        isDarkMode ? "text-[#f7fee7] hover:bg-white/10" : "text-[#1c1917] hover:bg-black/10"
+                      } transition-colors duration-200`}
+                    >
+                      Certifications
                     </button>
                   </li>
                 </ul>
               </div>
             </li>
-            <li className={`text-bold border-b-2 border-transparent 
-              ${isDarkMode ? "hover:border-secondary" : "hover:border-dark"}
-              transition-colors duration-300 cursor-pointer`}>
+            <li 
+              onClick={() => scrollToSection('projects')}
+              className={`text-bold border-b-2 border-transparent 
+                ${isDarkMode ? "hover:border-secondary" : "hover:border-dark"}
+                transition-colors duration-300 cursor-pointer`}
+            >
               PROJECTS
             </li>
-            <li className={`text-bold border-b-2 border-transparent 
-              ${isDarkMode ? "hover:border-secondary" : "hover:border-dark"}
-              transition-colors duration-300 cursor-pointer`}>
+            <li 
+              onClick={() => scrollToSection('contact')}
+              className={`text-bold border-b-2 border-transparent 
+                ${isDarkMode ? "hover:border-secondary" : "hover:border-dark"}
+                transition-colors duration-300 cursor-pointer`}
+            >
               CONTACT
             </li>
-            <li className={`text-bold border-b-2 border-transparent 
-              ${isDarkMode ? "hover:border-secondary" : "hover:border-dark"}
-              transition-colors duration-300 cursor-pointer`}>
-              CV
+            <li>
+              <a
+                href="/Divik Goel.pdf"
+                download="Divik Goel.pdf"
+                className={`text-bold border-b-2 border-transparent 
+                  ${isDarkMode ? "hover:border-secondary" : "hover:border-dark"}
+                  transition-colors duration-300 cursor-pointer`}
+              >
+                CV
+              </a>
             </li>
           </ul>
         </div>
@@ -157,8 +206,7 @@ const Navbar = ({ isDarkMode, toggleDarkMode }) => {
             aria-pressed={isDarkMode}
             className="p-1 rounded cursor-pointer flex items-center justify-center"
           >
-            <Within
-              reversed={isDarkMode}
+            <DarkInner
               duration={750}
               className={`text-2xl ${
                 isDarkMode ? "text-secondary" : "text-dark"

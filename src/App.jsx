@@ -6,12 +6,15 @@ import Preloader from "./Components/Preloader";
 import Skills from "./Components/Skills/skills.jsx";
 import Education from "./Components/Education/Education";
 import logo from "./assets/logo.svg";
+import Languages from "./Components/Languages/Languages.jsx";
 import Timeline from "./Components/Timeline/Timeline";
 import GradientBackground from "./Components/GradientBackground";
 import Certificates from "./Components/Certificates/Certificates.jsx";
-import Projects from "./Components/Projects/Projects.jsx"
+import Projects from "./Components/Projects/Projects.jsx";
+import Contact from "./Components/Contact/Contact.jsx";
+
 function App() {
-  const [isDarkMode, setIsDarkMode] = useState(true);
+  const [isDarkMode, setIsDarkMode] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const toggleDarkMode = () => {
@@ -21,15 +24,31 @@ function App() {
   return (
     <div className={`w-full cursor-crosshair font-primaryFont`}>
       <GradientBackground isDarkMode={isDarkMode} />
-      {/* <MorphingGradientBackground className="relative -z-20 "/> */}
       <CustomCursor />
       <Navbar isDarkMode={isDarkMode} toggleDarkMode={toggleDarkMode} />
       <Hero isDarkMode={isDarkMode} />
-      <Education isDarkMode={isDarkMode} />
-      <Skills isDarkMode={isDarkMode} />
-      <Timeline isDarkMode={isDarkMode} />
-      <Certificates isDarkMode={isDarkMode} />
-      <Projects/>
+      <div id="education">
+        <Education isDarkMode={isDarkMode} />
+      </div>
+      <div id="languages">
+        <Languages isDarkMode={isDarkMode} />
+      </div>
+      <div id="skills">
+        <Skills isDarkMode={isDarkMode} />
+      </div>
+      <div id="projects">
+        <Projects isDarkMode={isDarkMode} />
+      </div>
+      <div id="timeline">
+        <Timeline isDarkMode={isDarkMode} />
+      </div>
+      <div id="certificates">
+        <Certificates isDarkMode={isDarkMode} />
+      </div>
+      <div id="contact">
+        <Contact isDarkMode={isDarkMode} />
+      </div>
+      
     </div>
   );
 }

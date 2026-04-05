@@ -27,7 +27,7 @@ const Education = ({ isDarkMode }) => {
         variants={fadeUp}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.3 }} // triggers when 30% in view
+        viewport={{ once: false, amount: 0.3 }} // triggers when 30% in view
       >
         <motion.div
           className={`text-center p-2 font-bold font-primaryFont text-2xl sm:text-4xl ${textPrimary}`}
@@ -85,7 +85,7 @@ const Education = ({ isDarkMode }) => {
         variants={fadeUp}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.3 }}
+        viewport={{ once: false, amount: 0.3 }}
       >
         <motion.div
           className={`text-center p-2 font-bold font-primaryFont text-xl sm:text-3xl ${textPrimary}`}
