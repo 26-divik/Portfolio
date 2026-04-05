@@ -79,22 +79,26 @@ const SkillsSection = ({ isDarkMode = true }) => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className={`${cardBg} rounded-xl p-4 border ${cardBorder} ${textPrimary} transition-all duration-300 hover:-translate-y-1 flex flex-row items-center gap-4`}
+              className={`${cardBg} rounded-xl p-4 border ${cardBorder} ${textPrimary} transition-all duration-300 hover:-translate-y-1 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4`}
             >
-              {/* Category Icon */}
-              <div className={`p-2 rounded-lg border ${cardBorder} ${textPrimary} flex-shrink-0`}>
-                {category.icon}
+              <div className="flex items-center gap-3 w-full sm:w-auto sm:flex-shrink-0">
+                {/* Category Icon */}
+                <div className={`p-2 rounded-lg border ${cardBorder} ${textPrimary} flex-shrink-0`}>
+                  {category.icon}
+                </div>
+
+                {/* Category Title */}
+                <h3 className={`text-base sm:text-lg font-semibold ${textPrimary}`}>
+                  {category.title}
+                </h3>
               </div>
 
-              {/* Category Title */}
-              <h3 className={`text-lg font-semibold ${textPrimary} flex-shrink-0 min-w-max`}>{category.title}</h3>
-
               {/* Skills List */}
-              <div className="flex flex-wrap gap-2 flex-1">
+              <div className="flex flex-wrap gap-2 w-full sm:flex-1">
                 {category.skills.map((skill, idx) => (
                   <span
                     key={idx}
-                    className={`px-3 py-1 rounded-full border ${skillBorder} ${skillText} text-sm font-medium whitespace-nowrap`}
+                    className={`px-3 py-1 rounded-full border ${skillBorder} ${skillText} text-xs sm:text-sm font-medium whitespace-nowrap`}
                   >
                     {skill}
                   </span>

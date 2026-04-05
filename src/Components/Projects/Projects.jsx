@@ -20,7 +20,7 @@ const projects = [
     githubLink: "https://github.com/DIT-MUN/website-v1",
     liveLink: "https://dit-mun.github.io/website-v1/",
   },
-    {
+  {
     title: "Chatbot",
     description:
       "A conversational interface demonstrating clean chatbot integration.",
@@ -77,100 +77,121 @@ const projects = [
 ];
 
 export default function ProjectsShowcase({ isDarkMode = true }) {
-  const cardBg = isDarkMode ? "bg-white/[0.08] backdrop-blur-md" : "bg-black/[0.05] backdrop-blur-md";
+  const cardBg = isDarkMode
+    ? "bg-white/[0.08] backdrop-blur-md"
+    : "bg-black/[0.05] backdrop-blur-md";
   const textPrimary = isDarkMode ? "text-[#f7fee7]" : "text-[#1c1917]";
-  const textSecondary = isDarkMode ? "text-[#f7fee7]/60" : "text-[#1c1917]/60";
+  const textSecondary = isDarkMode
+    ? "text-[#f7fee7]/60"
+    : "text-[#1c1917]/60";
   const borderColor = isDarkMode ? "border-white/[0.15]" : "border-black/10";
-  const tagBg = isDarkMode ? "bg-white/[0.08] border-white/[0.15]" : "bg-black/[0.05] border-black/10";
-  const buttonBg = isDarkMode ? "bg-white/[0.08] hover:bg-white/[0.15]" : "bg-black/[0.05] hover:bg-black/10";
+  const tagBg = isDarkMode
+    ? "bg-white/[0.08] border-white/[0.15]"
+    : "bg-black/[0.05] border-black/10";
+  const buttonBg = isDarkMode
+    ? "bg-white/[0.08] hover:bg-white/[0.15]"
+    : "bg-black/[0.05] hover:bg-black/10";
 
   return (
     <section className="w-full py-10 px-4">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-12"
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className={`text-2xl sm:text-4xl font-bold ${textPrimary} font-primaryFont`}>
+          <h2
+            className={`text-2xl sm:text-4xl font-bold ${textPrimary} font-primaryFont`}
+          >
             PROJECTS
           </h2>
         </motion.div>
 
         {/* Projects Grid */}
-        <div className="grid grid-cols-1 gap-6">
+        <div className="grid grid-cols-1 gap-4 sm:gap-6">
           {projects.map((project, index) => (
             <motion.div
               key={project.title}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              whileHover={{ translateY: -8 }}
-              className={`${cardBg} rounded-2xl overflow-hidden border ${borderColor} transition-all duration-300 flex flex-row`}
+              transition={{ duration: 0.5, delay: index * 0.08 }}
+              whileHover={{ translateY: -6 }}
+              className={`${cardBg} rounded-2xl overflow-hidden border ${borderColor} transition-all duration-300`}
             >
-              {/* Project Image */}
-              <div className="w-64 h-64 flex-shrink-0 overflow-hidden relative">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-fit"
-                  loading="lazy"
-                />
-              </div>
+              {/* Mobile: stacked layout | Desktop: side-by-side */}
+              <div className="flex flex-col sm:flex-row">
 
-              {/* Project Content */}
-              <div className="p-6 flex flex-col gap-4 flex-1">
-                {/* Title */}
-                <h3 className={`text-xl font-semibold ${textPrimary}`}>
-                  {project.title}
-                </h3>
-
-                {/* Description */}
-                <p className={`text-sm ${textSecondary} line-clamp-2`}>
-                  {project.description}
-                </p>
-
-                {/* Technologies */}
-                <div className="flex flex-wrap gap-2">
-                  {project.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className={`text-xs px-3 py-1 rounded-full border ${tagBg} ${textSecondary}`}
-                    >
-                      {tech}
-                    </span>
-                  ))}
+                {/* Project Image — preserve full image without cropping */}
+                <div className="w-full aspect-[16/8] sm:w-52 sm:h-44 md:w-64 md:h-52 flex-shrink-0 overflow-hidden">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-contain p-2"
+                    loading="lazy"
+                  />
                 </div>
 
-                {/* Links */}
-                <div className="flex gap-3 pt-2">
-                  <motion.a
-                    href={project.githubLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm border ${borderColor} ${textPrimary} ${buttonBg} transition-all duration-200`}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <Github size={16} /> Code
-                  </motion.a>
+                {/* Project Content */}
+                <div className="p-4 sm:p-5 md:p-6 flex flex-col gap-3 flex-1 min-w-0">
 
-                  {project.liveLink?.trim() && (
+                  {/* Title */}
+                  <h3
+                    className={`text-base sm:text-lg md:text-xl font-semibold ${textPrimary} leading-tight`}
+                  >
+                    {project.title}
+                  </h3>
+
+                  {/* Description */}
+                  <p
+                    className={`text-sm ${textSecondary} line-clamp-2 sm:line-clamp-3 leading-relaxed`}
+                  >
+                    {project.description}
+                  </p>
+
+                  {/* Technologies */}
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className={`text-xs px-2.5 py-0.5 rounded-full border ${tagBg} ${textSecondary}`}
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Links — always row, auto width, no stretching */}
+                  <div className="flex flex-row flex-wrap gap-2 pt-1">
                     <motion.a
-                      href={project.liveLink}
+                      href={project.githubLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm border ${borderColor} ${textPrimary} ${buttonBg} transition-all duration-200`}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm border ${borderColor} ${textPrimary} ${buttonBg} transition-all duration-200 whitespace-nowrap`}
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                     >
-                      <ExternalLink size={16} /> Live
+                      <Github size={14} />
+                      Code
                     </motion.a>
-                  )}
+
+                    {project.liveLink?.trim() && (
+                      <motion.a
+                        href={project.liveLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm border ${borderColor} ${textPrimary} ${buttonBg} transition-all duration-200 whitespace-nowrap`}
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                      >
+                        <ExternalLink size={14} />
+                        Live
+                      </motion.a>
+                    )}
+                  </div>
                 </div>
               </div>
             </motion.div>
