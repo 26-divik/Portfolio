@@ -217,7 +217,9 @@ const Navbar = ({ isDarkMode, toggleDarkMode }) => {
         </div>
       </motion.nav>
 
-      <AnimatePresence>{isOpen && <Menu isDarkMode={isDarkMode} />}</AnimatePresence>
+      <AnimatePresence>
+        {isOpen && <Menu isDarkMode={isDarkMode} onClose={() => setIsOpen(false)} />}
+      </AnimatePresence>
     </>
   );
 };

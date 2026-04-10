@@ -2,10 +2,25 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 
-const Menu = ({ isDarkMode }) => {
+const Menu = ({ isDarkMode, onClose }) => {
   const [isAboutOpen, setIsAboutOpen] = useState(false);
-  const menuItems = ["PROJECTS", "CONTACT", "CV"];
+  const menuItems = [
+    { label: "PROJECTS", sectionId: "projects" },
+    { label: "CONTACT", sectionId: "contact" },
+    { label: "CV" },
+  ];
   const aboutSubItems = ["Education", "Experience", "Languages", "Skills"];
+
+  const scrollToSection = (sectionId) => {
+    const section = document.getElementById(sectionId);
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    if (onClose) {
+      onClose();
+    }
+  };
 
   const containerVariants = {
     hidden: { opacity: 0, y: -20 },
@@ -89,10 +104,7 @@ const Menu = ({ isDarkMode }) => {
                     <button
                       onClick={() => {
                         const sectionId = item.toLowerCase() === 'experience' ? 'education' : item.toLowerCase();
-                        const section = document.getElementById(sectionId);
-                        if (section) {
-                          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                        }
+                        scrollToSection(sectionId);
                       }}
                       className="w-full text-left"
                     >
@@ -116,12 +128,22 @@ const Menu = ({ isDarkMode }) => {
                 : "hover:bg-black/10"
             } hover:shadow-lg`}
           >
-            {item === "CV" ? (
-              <a href="/Divik Goel.pdf" download="Divik Goel.pdf" className="block w-full">
-                {item}
+            {item.label === "CV" ? (
+              <a
+                href="/Divik Goel.pdf"
+                download="Divik Goel.pdf"
+                className="block w-full"
+                onClick={() => onClose && onClose()}
+              >
+                {item.label}
               </a>
             ) : (
-              item
+              <button
+                onClick={() => scrollToSection(item.sectionId)}
+                className="w-full text-left"
+              >
+                {item.label}
+              </button>
             )}
           </motion.li>
         ))}
