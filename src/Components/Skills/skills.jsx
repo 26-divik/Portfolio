@@ -48,23 +48,21 @@ const SkillsSection = ({ isDarkMode = true }) => {
     ? skillCategories 
     : skillCategories.filter(cat => cat.id === activeCategory);
 
-  const textPrimary = isDarkMode ? 'text-secondary' : 'text-dark';
-  const cardBorder = isDarkMode ? 'border-secondary' : 'border-dark';
-  const cardHoverBorder = isDarkMode ? 'shadow-secondary/60 hover:shadow-md' : 'shadow-dark hover:shadow-md';
-  
-  const skillBg = isDarkMode ? 'bg-gray-900/40' : 'bg-gray-100/40';
-  const skillText = isDarkMode ? 'text-secondary' : 'text-dark';
-  const skillHover = isDarkMode ? 'hover:bg-secondary/20' : 'hover:bg-dark/20';
+  const cardBg      = isDarkMode ? 'bg-white/[0.08] backdrop-blur-md'  : 'bg-black/[0.05] backdrop-blur-md';
+  const textPrimary = isDarkMode ? 'text-[#f7fee7]'   : 'text-[#1c1917]';
+  const cardBorder  = isDarkMode ? 'border-white/[0.15]'  : 'border-black/10';
+  const skillText   = isDarkMode ? 'text-[#f7fee7]/70' : 'text-[#1c1917]/60';
+  const skillBorder = isDarkMode ? 'border-white/20'  : 'border-black/20';
 
   return (
-    <div className={`w-full py-20 px-4`}>
+    <div className={`w-full py-10 px-4`}>
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <motion.div 
           className="text-center mb-12"
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false }}
           transition={{ duration: 0.6 }}
         >
           <h2 className={`text-2xl sm:text-4xl font-bold ${textPrimary} mb-4 font-primaryFont`}>
@@ -73,30 +71,34 @@ const SkillsSection = ({ isDarkMode = true }) => {
           </motion.div>
 
         {/* Skills Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 gap-4">
           {filteredCategories.map((category, index) => (
             <motion.div
               key={category.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: false }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className={` backdrop-blur-sm rounded-2xl p-6 border ${cardBorder} ${cardHoverBorder} ${textPrimary} transition-all duration-300 hover:shadow-lg hover:-translate-y-1`}
+              className={`${cardBg} rounded-xl p-4 border ${cardBorder} ${textPrimary} transition-all duration-300 hover:-translate-y-1 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4`}
             >
-              {/* Category Header */}
-              <div className="flex items-center gap-3 mb-4">
-                <div className={`p-3 rounded-full backdrop-blur-sm border ${cardBorder} ${textPrimary}`}>
+              <div className="flex items-center gap-3 w-full sm:w-auto sm:flex-shrink-0">
+                {/* Category Icon */}
+                <div className={`p-2 rounded-lg border ${cardBorder} ${textPrimary} flex-shrink-0`}>
                   {category.icon}
                 </div>
-                <h3 className={`text-xl font-semibold ${textPrimary}`}>{category.title}</h3>
+
+                {/* Category Title */}
+                <h3 className={`text-base sm:text-lg font-semibold ${textPrimary}`}>
+                  {category.title}
+                </h3>
               </div>
 
               {/* Skills List */}
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 w-full sm:flex-1">
                 {category.skills.map((skill, idx) => (
                   <span
                     key={idx}
-                    className={`px-2 py-1.5 ${skillBg} ${skillText} rounded-lg text-sm font-medium ${skillHover} transition-colors duration-200`}
+                    className={`px-3 py-1 rounded-full border ${skillBorder} ${skillText} text-xs sm:text-sm font-medium whitespace-nowrap`}
                   >
                     {skill}
                   </span>
@@ -105,8 +107,8 @@ const SkillsSection = ({ isDarkMode = true }) => {
             </motion.div>
           ))}
         </div>
-        </div>
-        </div>
+      </div>
+    </div>
   );
 };
 

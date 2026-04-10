@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import me from "../../assets/me.jpeg";
 
 // Typewriter component
 const Typewriter = ({ words, speed, className }) => {
@@ -40,7 +41,7 @@ const Hero = ({ isDarkMode = true }) => {
     <div className="relative w-full min-h-screen overflow-hidden flex items-center justify-center">
       {/* Hero Content */}
       <motion.div
-        className="relative z-10 flex flex-col-reverse md:flex-row md:justify-around justify-center items-center w-full h-full gap-20 px-4"
+        className="relative z-10 flex flex-col-reverse md:flex-row md:justify-around justify-center items-center w-full h-full gap-8 md:gap-12 px-4"
         initial={{ opacity: 0, y: -50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ type: "tween", duration: 0.3, delay: 0.2 }}
@@ -73,6 +74,39 @@ const Hero = ({ isDarkMode = true }) => {
             />
           </div>
         </div>
+        
+        {/* Profile Image */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ 
+            opacity: 1, 
+            scale: 1
+          }}
+          transition={{ 
+            type: "spring", 
+            stiffness: 100, 
+            damping: 10, 
+            delay: 0.4 
+          }}
+          whileHover={{ 
+            scale: 1.05,
+            transition: { 
+              duration: 0.3,
+              ease: "easeOut"
+            }
+          }}
+          className="relative custom-cursor-hide"
+        >
+          <motion.img 
+            src={me} 
+            alt="Divik Goel" 
+            className="w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 object-cover rounded-4xl shadow-lg"
+            whileHover={{
+              boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.5)",
+              transition: { duration: 0.3 }
+            }}
+          />
+        </motion.div>
       </motion.div>
     </div>
   );

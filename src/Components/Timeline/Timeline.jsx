@@ -150,7 +150,7 @@ const Timeline = ({ isDarkMode = false }) => {
     if (!wrapper || !scrollEl) return;
 
     wrapper.style.height = `${timelineItems.length * 100 * heightMultiplier}dvh`;
-    const maxTranslateVW = (timelineItems.length - 1) * 100;
+    const maxTranslateVW = (timelineItems.length - 1) * 70 + 20;
 
     const onScroll = () => {
       if (rafRef.current) return; // Prevent multiple RAF calls
@@ -241,7 +241,7 @@ const Timeline = ({ isDarkMode = false }) => {
           <motion.h2 className={`text-2xl font-semibold ${textPrimary} font-primaryFont`} initial="hidden" animate="visible" variants={headerVariants}>
             AREA OF RESPONSIBILITY
           </motion.h2>
-          <p className={`${textPrimary}/70 text-sm mt-1`}>Swipe to explore</p>
+          <p className={`${textPrimary} text-sm mt-1`}>Swipe to explore</p>
         </div>
         <div className="relative" style={{ minHeight: "65vh" }}>
           
@@ -290,11 +290,11 @@ const Timeline = ({ isDarkMode = false }) => {
                       <motion.article
                         whileHover={{ scale: 1.04, boxShadow: "0 8px 24px rgba(0,0,0,0.20)" }}
                         transition={{ type: "spring", stiffness: 180, damping: 14 }}
-                        className="w-full rounded-xl p-5 shadow-lg backdrop-blur-2xl cursor-pointer"
+                        className={`w-full rounded-xl p-5 shadow-lg cursor-pointer border ${isDarkMode ? 'bg-white/[0.08] backdrop-blur-md border-white/[0.15]' : 'bg-black/[0.05] backdrop-blur-md border-black/10'}`}
                       >
                         <h3 className={`text-lg font-bold ${textPrimary}`}>{item.title}</h3>
-                        <p className={`mt-1 font-medium ${textPrimary}/70`}>{item.subtitle}</p>
-                        <p className={`text-sm mt-2 ${textPrimary}/70`}>{item.date || item.description}</p>
+                        <p className={`mt-1 font-medium ${textPrimary}`}>{item.subtitle}</p>
+                        <p className={`text-sm mt-2 ${textPrimary}`}>{item.date || item.description}</p>
                       </motion.article>
                     </div>
 
@@ -322,10 +322,10 @@ const Timeline = ({ isDarkMode = false }) => {
           className="absolute top-4 left-1/2 -translate-x-1/2 text-center z-[100] px-8 py-4 "
         >
           <h2 className={`text-2xl font-bold font-primaryFont sm:text-4xl ${textPrimary}`}>AREA OF RESPONSIBILITY</h2>
-          <p className={`${textPrimary}/70 text-sm mt-1`}>Scroll to explore </p>
+          <p className={`${textPrimary} text-sm mt-1`}>Scroll to explore </p>
           <button
             onClick={skipTimeline}
-            className={`mt-3 border-2 ${textPrimary}/70 px-5 py-2 rounded-lg hover:${bgPrimary}/20 transition font-medium`}
+            className={`mt-3 border-2 ${textPrimary} px-5 py-2 rounded-lg hover:${bgPrimary}/20 transition font-medium`}
           >
             Skip Timeline
           </button>
@@ -342,15 +342,22 @@ const Timeline = ({ isDarkMode = false }) => {
         <div
           ref={scrollRef}
           className="h-full flex items-center will-change-transform"
-          style={{ width: `${timelineItems.length * 100}vw`, transform: "translate3d(0,0,0)" }}
+          style={{ width: `${timelineItems.length * 70}vw`, transform: "translate3d(0,0,0)" }}
         >
           {timelineItems.map((item, i) => {
             const isEven = i % 2 === 0;
             const isActive = currentIndex === i;
             
             return (
-              <div key={i} className="w-screen h-full flex items-center justify-center relative px-8">
-                
+              <div 
+                key={i} 
+                className="h-full flex items-center justify-center relative"
+                style={{ 
+                  width: '70vw',
+                  paddingLeft: i === 0 ? '20vw' : '0',
+                  paddingRight: '0'
+                }}
+              >
                 {/* Animated Dot */}
                 <motion.div
                   className="absolute left-1/2 z-50 transition-transform duration-300"
@@ -367,7 +374,7 @@ const Timeline = ({ isDarkMode = false }) => {
                 </motion.div>
 
                 <div
-                  className="absolute left-1/2 -translate-x-1/2 w-[90%] max-w-[440px] z-20"
+                  className="absolute left-1/2 -translate-x-1/2 w-[75%] max-w-[350px] z-20"
                   style={{
                     top: isEven ? '63%' : 'auto',
                     bottom: isEven ? 'auto' : '15%',
@@ -384,11 +391,11 @@ const Timeline = ({ isDarkMode = false }) => {
                     variants={cardVariants}
                     whileHover={{ scale: 1.05, boxShadow: "0 12px 32px rgba(0,0,0,0.25)" }}
                     transition={{ type: "spring", stiffness: 160, damping: 12 }}
-                    className="w-full rounded-xl p-8 shadow-xl backdrop-blur-2xl cursor-pointer"
+                    className={`w-full rounded-xl p-6 shadow-xl cursor-pointer border ${isDarkMode ? 'bg-white/[0.08] backdrop-blur-md border-white/[0.15]' : 'bg-black/[0.05] backdrop-blur-md border-black/10'}`}
                   >
-                    <h3 className={`text-2xl font-bold mb-2 ${textPrimary}`}>{item.title}</h3>
-                    <p className={`${textPrimary}/70 mb-3 font-medium text-lg`}>{item.subtitle}</p>
-                    <p className={`${textPrimary}/70 text-sm leading-relaxed`}>{item.date || item.description}</p>
+                    <h3 className={`text-xl font-bold mb-2 ${textPrimary}`}>{item.title}</h3>
+                    <p className={`${textPrimary} mb-2 font-medium text-base`}>{item.subtitle}</p>
+                    <p className={`${textPrimary} text-xs leading-relaxed`}>{item.date || item.description}</p>
                   </motion.article>
                 </div>
 

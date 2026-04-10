@@ -2,10 +2,25 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 
-const Menu = ({ isDarkMode }) => {
+const Menu = ({ isDarkMode, onClose }) => {
   const [isAboutOpen, setIsAboutOpen] = useState(false);
-  const menuItems = ["PROJECTS", "CONTACT", "CV"];
-  const aboutSubItems = ["Education", "Experience", "Skills"];
+  const menuItems = [
+    { label: "PROJECTS", sectionId: "projects" },
+    { label: "CONTACT", sectionId: "contact" },
+    { label: "CV" },
+  ];
+  const aboutSubItems = ["Education", "Experience", "Languages", "Skills"];
+
+  const scrollToSection = (sectionId) => {
+    const section = document.getElementById(sectionId);
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    if (onClose) {
+      onClose();
+    }
+  };
 
   const containerVariants = {
     hidden: { opacity: 0, y: -20 },
@@ -36,10 +51,10 @@ const Menu = ({ isDarkMode }) => {
 
   return (
     <motion.div
-      className={`fixed top-20 left-0 right-0 z-50 backdrop-blur-xl border-b ${
+      className={`fixed top-20 left-0 right-0 z-50 border-b ${
         isDarkMode
-          ? "bg-transparent border-slate-700/50 text-slate-50"
-          : "bg-transparent border-slate-200/50 text-slate-900"
+          ? "bg-white/[0.08] backdrop-blur-xl border-white/[0.15] text-[#f7fee7]"
+          : "bg-black/[0.05] backdrop-blur-xl border-black/10 text-[#1c1917]"
       } shadow-lg`}
       initial="hidden"
       animate="visible"
@@ -53,8 +68,8 @@ const Menu = ({ isDarkMode }) => {
             onClick={() => setIsAboutOpen(!isAboutOpen)}
             className={`w-full text-left px-6 py-4 rounded-lg font-primaryFont text-lg cursor-pointer transition-all duration-300 flex items-center justify-between ${
               isDarkMode
-                ? "hover:bg-dark/20 hover:text-dark"
-                : "hover:bg-dark hover:text-dark"
+                ? "hover:bg-white/10"
+                : "hover:bg-black/10"
             } hover:shadow-lg`}
           >
             ABOUT
@@ -82,11 +97,19 @@ const Menu = ({ isDarkMode }) => {
                     transition={{ delay: index * 0.05 }}
                     className={`px-6 py-3 rounded-lg font-primaryFont cursor-pointer transition-all duration-300 ${
                       isDarkMode
-                        ? "hover:bg-dark/20 hover:text-dark text-slate-300"
-                        : "hover:bg-dark hover:text-dark text-slate-700"
+                        ? "hover:bg-white/10 text-[#f7fee7]/70"
+                        : "hover:bg-black/10 text-[#1c1917]/70"
                     } hover:shadow-lg`}
                   >
-                    {item}
+                    <button
+                      onClick={() => {
+                        const sectionId = item.toLowerCase() === 'experience' ? 'education' : item.toLowerCase();
+                        scrollToSection(sectionId);
+                      }}
+                      className="w-full text-left"
+                    >
+                      {item}
+                    </button>
                   </motion.li>
                 ))}
               </motion.ul>
@@ -101,11 +124,27 @@ const Menu = ({ isDarkMode }) => {
             variants={itemVariants}
             className={`px-6 py-4 rounded-lg font-primaryFont text-lg cursor-pointer transition-all duration-300 ${
               isDarkMode
-                ? "hover:bg-dark/20 hover:text-dark"
-                : "hover:bg-dark hover:text-dark"
-            } ${isDarkMode ? "hover:dark/20" : "hover:shadow-stone-300/20"} hover:shadow-lg`}
+                ? "hover:bg-white/10"
+                : "hover:bg-black/10"
+            } hover:shadow-lg`}
           >
-            {item}
+            {item.label === "CV" ? (
+              <a
+                href="/Divik Goel.pdf"
+                download="Divik Goel.pdf"
+                className="block w-full"
+                onClick={() => onClose && onClose()}
+              >
+                {item.label}
+              </a>
+            ) : (
+              <button
+                onClick={() => scrollToSection(item.sectionId)}
+                className="w-full text-left"
+              >
+                {item.label}
+              </button>
+            )}
           </motion.li>
         ))}
       </ul>

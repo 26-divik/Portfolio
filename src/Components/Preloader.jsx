@@ -1,66 +1,50 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import preloaderGif from "../assets/preloader.gif";
 
-const Preloader = ({ onFinish, logo }) => {
-  const [progress, setProgress] = useState(0);
+const FADE_OUT_MS = 450;
+
+const Preloader = ({ isSiteLoaded, minPlayMs = 4200, onFinish }) => {
+  const [minPlayComplete, setMinPlayComplete] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
-    let interval;
-    if (progress < 100) {
-      interval = setInterval(() => {
-        setProgress((prev) => Math.min(prev + Math.random() * 15 + 8, 100));
-      }, 150);
-    } else {
-      clearInterval(interval);
-      setTimeout(() => {
-        onFinish();
-      }, 300);
-    }
-    return () => clearInterval(interval);
-  }, [progress, onFinish]);
+    const minPlayTimer = setTimeout(() => {
+      setMinPlayComplete(true);
+    }, minPlayMs);
+
+    return () => clearTimeout(minPlayTimer);
+  }, [minPlayMs]);
+
+  useEffect(() => {
+    if (!isSiteLoaded || !minPlayComplete || !isVisible) return;
+
+    setIsVisible(false);
+    const finishTimer = setTimeout(() => {
+      onFinish();
+    }, FADE_OUT_MS);
+
+    return () => clearTimeout(finishTimer);
+  }, [isSiteLoaded, minPlayComplete, isVisible, onFinish]);
 
   return (
     <AnimatePresence>
-      {progress < 100 && (
+      {isVisible && (
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.5 }}
-          className="fixed inset-0 z-[99999] flex flex-col items-center justify-center 
-                     bg-[url('/assets/bg-pattern.svg')] bg-cover bg-center 
-                     backdrop-blur-md bg-black/70"
+          transition={{ duration: FADE_OUT_MS / 1000 }}
+          className="fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-black"
         >
-          {/* Logo / Icon */}
-          {logo && (
-            <motion.img
-              src={logo}
-              alt="logo"
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.3 }}
-              className="w-28 h-28 mb-6"
-            />
-          )}
-
-          {/* Loading text */}
-          <div className="text-3xl font-bold text-primary mb-6 font-poppins tracking-wide">
-            Loading… {Math.floor(progress)}%
-          </div>
-
-          {/* Progress Bar */}
-          <div className="w-64 h-3 bg-white/20 rounded-full overflow-hidden shadow-inner">
-            <motion.div
-              initial={{ width: "0%" }}
-              animate={{ width: `${progress}%` }}
-              transition={{ duration: 0.1, ease: "linear" }}
-              className="h-full bg-primary rounded-full shadow-[0_0_15px_var(--color-primary)]"
-            />
-          </div>
-
-          {/* Tagline */}
-          <p className="mt-4 text-sm text-gray-300 tracking-wider font-poppins">
-            Welcome to my portfolio…
-          </p>
+          <motion.img
+            key="preloader-gif"
+            src={preloaderGif}
+            alt="Loading"
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
+            className="w-56 sm:w-72 md:w-80 h-auto object-contain"
+          />
         </motion.div>
       )}
     </AnimatePresence>
